@@ -72,37 +72,50 @@ html,body{overflow-x:hidden}
 #sm-page .sm-audit__trust{margin-top:40px;display:flex;flex-direction:column;gap:10px}
 #sm-page .sm-audit__trust li{display:flex;align-items:center;gap:23px;font-size:18px;font-weight:700}
 #sm-page .sm-audit__trust img{width:28px;height:28px}
-#sm-page .sm-form{flex:1;background:var(--sm-light);border-radius:10px;filter:drop-shadow(4px 4px 7.5px rgba(0,0,0,.25));padding-bottom:40px;min-height:719px;display:flex;flex-direction:column}
+#sm-page .sm-form{flex:1;background:var(--sm-light);border-radius:10px;box-shadow:4px 4px 15px rgba(0,0,0,.25);padding-bottom:40px;min-height:719px;display:flex;flex-direction:column}
+#sm-page .sm-sr,#sm-page .sm-hp{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#sm-page .sm-form fieldset{border:0;min-width:0}
 #sm-page .sm-form__head{background:var(--sm-dark);color:var(--sm-light);border-radius:10px 10px 0 0;padding:33px 41px 23px 38px}
 #sm-page .sm-form__progress{display:flex;align-items:center;gap:37px}
-#sm-page .sm-form__progress span{flex:1;height:6px;background:var(--sm-light);opacity:.5;transition:background .3s,opacity .3s}
-#sm-page .sm-form__progress span.is-on{background:var(--sm-orange);opacity:1}
+#sm-page .sm-form__bars{flex:1;display:flex;gap:12px}
+#sm-page .sm-form__bars span{flex:1;height:12px;background:var(--sm-light);opacity:.5;transition:background .3s,opacity .3s}
+#sm-page .sm-form__bars span.is-on{background:var(--sm-orange);opacity:1}
 #sm-page .sm-form__progress em{font-style:normal;font-size:18px;opacity:.8;white-space:nowrap}
-#sm-page .sm-form__title{font-size:20px;font-weight:700;margin-top:8px}
+#sm-page .sm-form__title{font-size:20px;font-weight:700;margin-top:14px}
 #sm-page .sm-form__sub{font-size:18px;opacity:.8;margin-top:8px}
 #sm-page .sm-form__body{padding:25px 30px 0;flex:1;display:flex;flex-direction:column}
-#sm-page .sm-step{display:none;flex-direction:column;gap:12px;flex:1}
-#sm-page .sm-step.is-active{display:flex}
-#sm-page .sm-radio{position:relative;display:flex;align-items:center;gap:47px;height:71px;padding:0 30px 0 44px;border:1px solid var(--sm-dark);border-radius:10px;cursor:pointer;font-size:18px;transition:background .15s,border-color .15s}
+#sm-page .sm-step{display:none;flex-direction:column;gap:12px}
+#sm-page .sm-step.is-active{display:flex;animation:smFade .3s ease}
+#sm-page .sm-radio{position:relative;display:flex;align-items:center;gap:47px;min-height:71px;padding:12px 30px 12px 44px;border:1px solid var(--sm-dark);border-radius:10px;cursor:pointer;font-size:18px;transition:background .15s,border-color .15s}
+#sm-page .sm-radio--big{min-height:106px;gap:47px}
 #sm-page .sm-radio:hover{background:#fff}
-#sm-page .sm-radio input{position:absolute;opacity:0;pointer-events:none}
-#sm-page .sm-radio i{width:30px;height:30px;border-radius:50%;border:1px solid transparent;flex-shrink:0;position:relative;background:#d4d4d4}
-#sm-page .sm-radio i::after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--sm-orange);transform:scale(0);transition:transform .15s}
-#sm-page .sm-radio span{opacity:.8}
-#sm-page .sm-radio:has(input:checked){border-color:var(--sm-orange);background:#fff}
-#sm-page .sm-radio input:checked+i{border-color:var(--sm-orange)}
-#sm-page .sm-radio input:checked+i::after{transform:scale(1)}
-#sm-page .sm-radio input:focus-visible+i{outline:2px solid var(--sm-orange);outline-offset:3px}
-#sm-page .sm-field{display:flex;flex-direction:column;gap:6px;font-size:16px;font-weight:600}
-#sm-page .sm-field input{height:62px;border:1px solid var(--sm-dark);border-radius:10px;padding:0 24px;font:inherit;font-size:18px;font-weight:400;background:transparent;color:var(--sm-dark)}
+#sm-page .sm-radio input,#sm-page .sm-check input{position:absolute;opacity:0;pointer-events:none}
+#sm-page .sm-radio i{width:30px;height:30px;border-radius:50%;flex-shrink:0;background:#d4d4d4;transition:background .15s,box-shadow .15s}
+#sm-page .sm-radio span{opacity:.8;display:flex;flex-direction:column;gap:10px}
+#sm-page .sm-radio span b{font-weight:700}
+#sm-page .sm-radio:has(input:checked){background:#fff}
+#sm-page .sm-radio input:checked+i{background:var(--sm-orange)}
+#sm-page .sm-radio input:focus-visible+i,#sm-page .sm-check input:focus-visible+i{outline:2px solid var(--sm-orange);outline-offset:3px}
+#sm-page .sm-field{display:flex;flex-direction:column;gap:14px;font-size:18px;font-weight:700;margin-bottom:12px}
+#sm-page .sm-field input{height:71px;border:1px solid var(--sm-dark);border-radius:10px;padding:0 24px;font:inherit;font-size:18px;font-weight:400;background:transparent;color:var(--sm-dark)}
+#sm-page .sm-field input::placeholder{color:var(--sm-dark);opacity:.5}
 #sm-page .sm-field input:focus{background:#fff;outline:none;border-color:var(--sm-orange)}
-#sm-page .sm-fields{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}
-#sm-page .sm-form__error{color:#c22;font-size:15px;min-height:20px;margin-top:10px}
-#sm-page .sm-form__actions{display:flex;gap:16px;margin-top:15px}
-#sm-page .sm-form__submit{flex:1;height:71px;border-radius:50px;background:var(--sm-orange);color:#fff;font-size:20px;font-weight:700}
+#sm-page .sm-field.is-bad input{border-color:#c22}
+#sm-page .sm-req{color:#d0312d}
+#sm-page .sm-check{display:flex;align-items:flex-start;gap:24px;font-size:18px;cursor:pointer;margin-top:4px}
+#sm-page .sm-check i{width:24px;height:24px;border:1px solid var(--sm-dark);flex-shrink:0;position:relative;margin-top:1px;background:transparent}
+#sm-page .sm-check input:checked+i{background:var(--sm-orange);border-color:var(--sm-orange)}
+#sm-page .sm-check input:checked+i::after{content:"";position:absolute;left:7px;top:2px;width:7px;height:13px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+#sm-page .sm-check span{opacity:.8}
+#sm-page .sm-check a{text-decoration:underline}
+#sm-page .sm-form__error{color:#c22;font-size:15px;min-height:20px;margin-top:12px}
+#sm-page .sm-form__actions{display:flex;justify-content:space-between;gap:16px;margin-top:auto;padding-top:20px}
+#sm-page .sm-form__submit,#sm-page .sm-form__back{height:71px;border-radius:50px;font-size:20px;font-weight:700}
+#sm-page .sm-form__submit{flex:1;background:var(--sm-orange);color:#fff}
 #sm-page .sm-form__submit:disabled{opacity:.6;cursor:wait}
-#sm-page .sm-form__back{height:71px;padding:0 32px;border-radius:50px;border:1px solid var(--sm-dark);font-size:18px;font-weight:700;display:none}
-#sm-page .sm-form.is-step2 .sm-form__back{display:block}
+#sm-page .sm-form__back{display:none;width:327px;border:1px solid var(--sm-dark)}
+#sm-page .sm-form.has-back .sm-form__back{display:block}
+#sm-page .sm-form.has-back .sm-form__submit{flex:0 0 327px}
 #sm-page .sm-form__done{display:none;flex:1;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;padding:40px}
 #sm-page .sm-form__done h3{font-size:28px;font-weight:700}
 #sm-page .sm-form__done p{font-size:18px;max-width:520px}
@@ -191,7 +204,7 @@ html,body{overflow-x:hidden}
 #sm-page .sm-case__stats .is-orange{flex:0 0 auto}
 
 /* mintrion */
-#sm-page .sm-mint{position:relative;height:413px;overflow:hidden;background:#140c08 url('https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/mintrion-bg.webp') center/cover no-repeat;color:#fff}
+#sm-page .sm-mint{position:relative;height:413px;overflow:hidden;background:#140c08 url('https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/mintrion-bg.webp') center/cover no-repeat;color:#fff}
 #sm-page .sm-mint .sm-wrap{position:relative;height:100%}
 #sm-page .sm-mint__content{position:absolute;left:17px;top:55px}
 #sm-page .sm-mint__logo{width:174px;height:58px}
@@ -347,13 +360,16 @@ html,body{overflow-x:hidden}
   #sm-page .sm-benefits__grid,#sm-page .sm-results__grid{grid-template-columns:1fr}
   #sm-page .sm-hero__btns .sm-btn{width:100%}
   #sm-page .sm-nav .sm-btn{width:auto;padding:12px 18px;font-size:16px}
-  #sm-page .sm-radio{gap:20px;padding:0 20px;height:auto;min-height:64px;font-size:16px}
+  #sm-page .sm-radio{gap:20px;padding:12px 20px;min-height:64px;font-size:16px}
   #sm-page .sm-form__head{padding:24px 20px 20px}
   #sm-page .sm-form__progress{gap:12px}
   #sm-page .sm-form__body{padding:20px 16px 0}
   #sm-page .sm-form__title{font-size:18px}
   #sm-page .sm-form__sub{font-size:16px}
-  #sm-page .sm-fields{grid-template-columns:1fr}
+  #sm-page .sm-form.has-back .sm-form__submit,#sm-page .sm-form__back{flex:1 1 0;width:auto}
+  #sm-page .sm-radio--big{min-height:88px}
+  #sm-page .sm-field input{height:58px}
+  #sm-page .sm-check{gap:14px;font-size:16px}
   #sm-page .sm-step-card{flex-direction:column;text-align:center;gap:16px}
   #sm-page .sm-quote{width:100%;height:auto;gap:24px}
   #sm-page .sm-testi__summary{flex-direction:column}
@@ -368,7 +384,7 @@ html,body{overflow-x:hidden}
 <div id="sm-page"><div class="sm-root">
   <header class="sm-nav" id="sm-top">
     <div class="sm-wrap sm-nav__inner">
-      <a class="sm-nav__logo" href="#sm-top" aria-label="Sellers Mint home"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/logo.webp" alt="Sellers Mint" width="120" height="60"></a>
+      <a class="sm-nav__logo" href="#sm-top" aria-label="Sellers Mint home"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/logo.webp" alt="Sellers Mint" width="120" height="60"></a>
       <div class="sm-nav__actions">
         <a class="sm-nav__link" href="#sm-audit">Book a free audit</a>
         <a class="sm-btn sm-btn--orange" href="#sm-audit">Get Started</a>
@@ -378,9 +394,9 @@ html,body{overflow-x:hidden}
   <div class="sm-bar"></div>
 
   <section class="sm-section sm-hero">
-    <img class="sm-hero__bg" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/hero-bg.webp" alt="" aria-hidden="true">
+    <img class="sm-hero__bg" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/hero-bg.webp" alt="" aria-hidden="true">
     <div class="sm-hero__inner">
-      <img class="sm-hero__swoosh" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/hero-swoosh.webp" alt="" aria-hidden="true">
+      <img class="sm-hero__swoosh" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/hero-swoosh.webp" alt="" aria-hidden="true">
       <div class="sm-hero__content">
         <h1>British-based Amazon agency.<br>More sales, more profit to show for it</h1>
         <p>Led by ex-Amazon brand managers, we become the specialist Amazon arm of your business, handling the A–Z from sourcing to PPC and account management, with every decision judged by what it adds to your bottom line.</p>
@@ -390,7 +406,7 @@ html,body{overflow-x:hidden}
           <a class="sm-btn sm-btn--orange" href="#sm-case">See case studies</a>
         </div>
       </div>
-      <img class="sm-hero__product" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/hero-product.webp" alt="Amazon storefront, analytics dashboards and Amazon Ads Advanced Partner badges shown across laptop, desktop, tablet and phone" width="986" height="626">
+      <img class="sm-hero__product" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/hero-product.webp" alt="Amazon storefront, analytics dashboards and Amazon Ads Advanced Partner badges shown across laptop, desktop, tablet and phone" width="986" height="626">
     </div>
   </section>
 
@@ -411,52 +427,57 @@ html,body{overflow-x:hidden}
     <div class="sm-wrap">
       <h2 class="sm-h2">Why partner with us?</h2>
       <div class="sm-benefits__grid">
-        <article class="sm-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/icon-team.webp" alt="" width="82" height="101"><h3>Dedicated Team<br>Per Brand</h3><p>Every brand is assigned a dedicated team that works as an extension of your business, providing hands-on support across PPC, account management, SEO and content.</p></article>
-        <article class="sm-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/icon-experts.webp" alt="" width="68" height="101"><h3>Direct Access<br>to Experts</h3><p>Speak directly with the expert managing your account. They know your campaigns, products, and goals so you get fast, informed answers without the runaround.</p></article>
-        <article class="sm-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/icon-profit.webp" alt="" width="80" height="102"><h3>Profit-Driven<br>Growth</h3><p>We focus on profitable marketplace growth, not simply increasing sales. Our strategies are designed to improve margins, scale sustainably, and build long-term digital growth.</p></article>
-        <article class="sm-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/icon-compliance.webp" alt="" width="77" height="103"><h3>Amazon Compliance<br>Made Simple</h3><p>Expand across Europe without the regulatory complexity. We manage key requirements such as VAT OSS, LUCID, UIN and WEEE, allowing you to focus on growing your business.</p></article>
+        <article class="sm-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/icon-team.webp" alt="" width="82" height="101"><h3>Dedicated Team<br>Per Brand</h3><p>Every brand is assigned a dedicated team that works as an extension of your business, providing hands-on support across PPC, account management, SEO and content.</p></article>
+        <article class="sm-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/icon-experts.webp" alt="" width="68" height="101"><h3>Direct Access<br>to Experts</h3><p>Speak directly with the expert managing your account. They know your campaigns, products, and goals so you get fast, informed answers without the runaround.</p></article>
+        <article class="sm-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/icon-profit.webp" alt="" width="80" height="102"><h3>Profit-Driven<br>Growth</h3><p>We focus on profitable marketplace growth, not simply increasing sales. Our strategies are designed to improve margins, scale sustainably, and build long-term digital growth.</p></article>
+        <article class="sm-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/icon-compliance.webp" alt="" width="77" height="103"><h3>Amazon Compliance<br>Made Simple</h3><p>Expand across Europe without the regulatory complexity. We manage key requirements such as VAT OSS, LUCID, UIN and WEEE, allowing you to focus on growing your business.</p></article>
       </div>
     </div>
   </section>
 
   <section class="sm-section sm-audit" id="sm-audit">
-    <img class="sm-audit__chess" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/audit-chess.webp" alt="" aria-hidden="true">
+    <img class="sm-audit__chess" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/audit-chess.webp" alt="" aria-hidden="true">
     <div class="sm-wrap sm-audit__inner">
       <div class="sm-audit__intro">
         <h2 class="sm-h2">Ready to scale?</h2>
         <p>Fill out the form and one of our Amazon growth strategists will reach out within 24 hours to schedule your free Blueprint Session.</p>
         <ul class="sm-audit__trust">
-          <li><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/icon-check.webp" alt="">No commitment required</li>
-          <li><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/icon-check.webp" alt="">100% confidential</li>
-          <li><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/icon-check.webp" alt="">Actionable insights you keep either way</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/icon-check.webp" alt="">No commitment required</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/icon-check.webp" alt="">100% confidential</li>
+          <li><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/icon-check.webp" alt="">Actionable insights you keep either way</li>
         </ul>
       </div>
 
       <form class="sm-form" id="sm-audit-form" novalidate>
         <div class="sm-form__head">
-          <div class="sm-form__progress" aria-hidden="true"><span class="is-on"></span><span></span><em data-sm-steplabel>Step 1 of 2</em></div>
-          <div class="sm-form__title" data-sm-title>What is your monthly Amazon revenue?</div>
+          <div class="sm-form__progress" aria-hidden="true"><div class="sm-form__bars" data-sm-bars></div><em data-sm-steplabel>Step 1 of 3</em></div>
+          <div class="sm-form__title" data-sm-title>Are you already an ecommerce brand owner?</div>
           <div class="sm-form__sub" data-sm-sub>Help us prepare the right audit for your account</div>
         </div>
         <div class="sm-form__body">
-          <fieldset class="sm-step is-active" data-sm-step="1" style="border:0">
-            <legend class="sm-visually-hidden" style="position:absolute;left:-9999px">Monthly Amazon revenue</legend>
-            <label class="sm-radio"><input type="radio" name="monthly_revenue" value="£20,000 to £50,000/month"><i></i><span>£20,000 to £50,000/ month</span></label>
-            <label class="sm-radio"><input type="radio" name="monthly_revenue" value="£50,000 to £100,000/month"><i></i><span>£50,000 to £100,000/ month</span></label>
-            <label class="sm-radio"><input type="radio" name="monthly_revenue" value="£100,000 to £200,000/month"><i></i><span>£100,000 to £200,000/ month</span></label>
-            <label class="sm-radio"><input type="radio" name="monthly_revenue" value="Over £200,000/month"><i></i><span>Over £200,000/ month</span></label>
-            <label class="sm-radio"><input type="radio" name="monthly_revenue" value="Over £1M/month"><i></i><span>Over £1M/month</span></label>
+          <fieldset class="sm-step is-active" data-sm-step="owner">
+            <legend class="sm-sr">Are you already an ecommerce brand owner?</legend>
+            <label class="sm-radio sm-radio--big"><input type="radio" name="brand_owner" value="Yes"><i></i><span><b>Yes</b>I already sell online</span></label>
+            <label class="sm-radio sm-radio--big"><input type="radio" name="brand_owner" value="No"><i></i><span><b>No</b>Not yet</span></label>
           </fieldset>
-          <fieldset class="sm-step" data-sm-step="2" style="border:0">
-            <div class="sm-fields">
-              <label class="sm-field">First name<input name="first_name" autocomplete="given-name" required></label>
-              <label class="sm-field">Last name<input name="last_name" autocomplete="family-name" required></label>
-              <label class="sm-field">Email<input name="email" type="email" autocomplete="email" required></label>
-              <label class="sm-field">Phone<input name="phone" type="tel" autocomplete="tel" required></label>
-              <label class="sm-field" style="grid-column:1/-1">Brand / Amazon store link<input name="website" autocomplete="url" placeholder="e.g. amazon.co.uk/shops/yourbrand"></label>
-            </div>
+          <fieldset class="sm-step" data-sm-step="launch">
+            <legend class="sm-sr">Are you looking to launch an ecommerce brand?</legend>
+            <label class="sm-radio sm-radio--big"><input type="radio" name="planning_launch" value="Yes"><i></i><span><b>Yes</b>I am planning to launch</span></label>
+            <label class="sm-radio sm-radio--big"><input type="radio" name="planning_launch" value="No"><i></i><span><b>No</b>Just browsing</span></label>
           </fieldset>
-          <input type="text" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+          <fieldset class="sm-step" data-sm-step="revenue">
+            <legend class="sm-sr">What is your average monthly revenue?</legend>
+            <label class="sm-radio"><input type="radio" name="monthly_revenue" value="£20,000 to £50,000/month"><i></i><span>£20,000 to £50,000/ month</span></label><label class="sm-radio"><input type="radio" name="monthly_revenue" value="£50,000 to £100,000/month"><i></i><span>£50,000 to £100,000/ month</span></label><label class="sm-radio"><input type="radio" name="monthly_revenue" value="£100,000 to £200,000/month"><i></i><span>£100,000 to £200,000/ month</span></label><label class="sm-radio"><input type="radio" name="monthly_revenue" value="Over £200,000/month"><i></i><span>Over £200,000/ month</span></label><label class="sm-radio"><input type="radio" name="monthly_revenue" value="Over £1M/month"><i></i><span>Over £1M/month</span></label>
+          </fieldset>
+          <fieldset class="sm-step" data-sm-step="contact">
+            <legend class="sm-sr">Your contact details</legend>
+            <label class="sm-field"><span>Full name <span class="sm-req">*</span></span><input name="full_name" autocomplete="name" placeholder="David Smith" required></label>
+            <label class="sm-field">Business/ brand name<input name="business_name" autocomplete="organization" placeholder="Your brand"></label>
+            <label class="sm-field"><span>Email address <span class="sm-req">*</span></span><input name="email" type="email" autocomplete="email" placeholder="david@yourbrand.com" required></label>
+            <label class="sm-field">Phone number<input name="phone" type="tel" autocomplete="tel" placeholder="+44 0123456789"></label>
+            <label class="sm-check"><input type="checkbox" name="consent" value="yes"><i></i><span>I agree to be contacted by Sellers Mint about this enquiry and occasional relevant updates. See our <a data-sm-privacy href="#" target="_blank" rel="noopener">Privacy Policy</a>.</span></label>
+          </fieldset>
+          <input type="text" name="company_fax" tabindex="-1" autocomplete="off" aria-hidden="true" class="sm-hp">
           <div class="sm-form__error" role="alert" data-sm-error></div>
           <div class="sm-form__actions">
             <button type="button" class="sm-form__back" data-sm-back>Back</button>
@@ -464,10 +485,10 @@ html,body{overflow-x:hidden}
           </div>
         </div>
         <div class="sm-form__done" role="status">
-          <img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/icon-check.webp" alt="" width="56" height="56">
+          <img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/icon-check.webp" alt="" width="56" height="56">
           <h3>Thanks, we've got it.</h3>
-          <p>One of our Amazon growth strategists will be in touch within 24 hours. Want to skip the wait? Pick a time below.</p>
-          <a class="sm-btn sm-btn--orange" href="#sm-book">Book your audit call</a>
+          <p>A member of the team will be in touch to talk through the best next step for you. Want to skip the wait? Pick a time below.</p>
+          <a class="sm-btn sm-btn--orange" href="#sm-book">Book a call</a>
         </div>
       </form>
     </div>
@@ -477,7 +498,7 @@ html,body{overflow-x:hidden}
     <section class="sm-section sm-svc-intro">
       <h2 class="sm-h2">What are we good at?</h2>
       <div class="sm-wrap sm-svc">
-        <div class="sm-svc__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/service-account.webp" alt="Amazon Seller Central A+ Content Manager open on a laptop" width="770" height="538" loading="lazy"></div>
+        <div class="sm-svc__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/service-account.webp" alt="Amazon Seller Central A+ Content Manager open on a laptop" width="770" height="538" loading="lazy"></div>
         <div class="sm-svc__body">
           <h3>Managing Amazon End-to-End</h3>
           <ul>
@@ -495,7 +516,7 @@ html,body{overflow-x:hidden}
 
     <section class="sm-section sm-svc-light">
       <div class="sm-wrap sm-svc">
-        <div class="sm-svc__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/service-ppc.webp" alt="Amazon Fashion storefront on a laptop screen" width="748" height="420" loading="lazy"></div>
+        <div class="sm-svc__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/service-ppc.webp" alt="Amazon Fashion storefront on a laptop screen" width="748" height="420" loading="lazy"></div>
         <div class="sm-svc__body">
           <h3>Maximising Your ROI</h3>
           <ul>
@@ -510,7 +531,7 @@ html,body{overflow-x:hidden}
 
     <section class="sm-section sm-svc-dark">
       <div class="sm-wrap sm-svc">
-        <div class="sm-svc__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/service-listing.webp" alt="Amazon product listing open on a desktop monitor" width="771" height="435" loading="lazy"></div>
+        <div class="sm-svc__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/service-listing.webp" alt="Amazon product listing open on a desktop monitor" width="771" height="435" loading="lazy"></div>
         <div class="sm-svc__body">
           <h3>Increase Sales With Creative Optimisation</h3>
           <ul>
@@ -524,13 +545,13 @@ html,body{overflow-x:hidden}
     </section>
 
     <section class="sm-section sm-process">
-      <img class="sm-process__bg" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/process-bg.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="sm-process__bg" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/process-bg.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="sm-wrap">
         <h2 class="sm-h2">A clear path to streamlined Amazon success</h2>
         <div class="sm-process__list">
-          <div class="sm-step-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/icon-discover.webp" alt=""><div><h3>Discover</h3><p>We start by reviewing your Amazon account, products, competitors and current performance to identify the biggest opportunities for growth.</p></div></div>
-          <div class="sm-step-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/icon-execute.webp" alt=""><div><h3>Execute</h3><p>Our dedicated Amazon team acts as an extension of your business, managing PPC, content, SEO and account strategy to drive profitable growth on Amazon.</p></div></div>
-          <div class="sm-step-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/icon-optimise.webp" alt=""><div><h3>Optimise</h3><p>We continuously monitor performance, refine campaigns and identify new opportunities to improve efficiency, profitability and long-term growth on Amazon.</p></div></div>
+          <div class="sm-step-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/icon-discover.webp" alt=""><div><h3>Discover</h3><p>We start by reviewing your Amazon account, products, competitors and current performance to identify the biggest opportunities for growth.</p></div></div>
+          <div class="sm-step-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/icon-execute.webp" alt=""><div><h3>Execute</h3><p>Our dedicated Amazon team acts as an extension of your business, managing PPC, content, SEO and account strategy to drive profitable growth on Amazon.</p></div></div>
+          <div class="sm-step-card"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/icon-optimise.webp" alt=""><div><h3>Optimise</h3><p>We continuously monitor performance, refine campaigns and identify new opportunities to improve efficiency, profitability and long-term growth on Amazon.</p></div></div>
         </div>
       </div>
     </section>
@@ -538,7 +559,7 @@ html,body{overflow-x:hidden}
 
   <section class="sm-section sm-meet">
     <div class="sm-wrap">
-      <div class="sm-meet__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/meet-stall.webp" alt="Harjap Singh talking with a seller at the Sellers Mint stand W841, ExCeL London" width="614" height="601" loading="lazy"></div>
+      <div class="sm-meet__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/meet-stall.webp" alt="Harjap Singh talking with a seller at the Sellers Mint stand W841, ExCeL London" width="614" height="601" loading="lazy"></div>
       <div>
         <h2>Meet us in person</h2>
         <div class="sm-meet__text">
@@ -568,11 +589,11 @@ html,body{overflow-x:hidden}
       <h2 class="sm-h2">Case Study</h2>
       <div class="sm-case__layout" data-sm-case aria-roledescription="carousel">
         <div class="sm-case__nav">
-          <button type="button" data-sm-case-prev aria-label="Previous case study"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/arrow-prev.webp" alt=""></button>
-          <button type="button" data-sm-case-next aria-label="Next case study"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/arrow-next.webp" alt=""></button>
+          <button type="button" data-sm-case-prev aria-label="Previous case study"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/arrow-prev.webp" alt=""></button>
+          <button type="button" data-sm-case-next aria-label="Next case study"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/arrow-next.webp" alt=""></button>
         </div>
         <div class="sm-case__slide is-active" data-sm-slide aria-roledescription="slide" aria-label="Case study 1 of 3: Celebrity Beauty Brand">
-          <div class="sm-case__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/case-beauty.webp" alt="Premium skincare products and candles on a marble shelf" width="480" height="458" loading="lazy"></div>
+          <div class="sm-case__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/case-beauty.webp" alt="Premium skincare products and candles on a marble shelf" width="480" height="458" loading="lazy"></div>
           <div class="sm-case__body">
             <div>
               <div class="sm-tabs" role="tablist"><button class="sm-tab" role="tab" aria-selected="true" aria-controls="sm-case-beauty-0" id="sm-tab-beauty-0">Problem</button><button class="sm-tab" role="tab" aria-selected="false" aria-controls="sm-case-beauty-1" id="sm-tab-beauty-1">Goal</button><button class="sm-tab" role="tab" aria-selected="false" aria-controls="sm-case-beauty-2" id="sm-tab-beauty-2">What We Did?</button></div>
@@ -583,7 +604,7 @@ html,body{overflow-x:hidden}
           </div>
         </div>
         <div class="sm-case__slide" data-sm-slide aria-roledescription="slide" aria-label="Case study 2 of 3: UK Decorating Supplies Brand" hidden>
-          <div class="sm-case__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/case-decorating.webp" alt="Gold reindeer ornaments and garland on a decorated mantelpiece" width="480" height="458" loading="lazy"></div>
+          <div class="sm-case__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/case-decorating.webp" alt="Gold reindeer ornaments and garland on a decorated mantelpiece" width="480" height="458" loading="lazy"></div>
           <div class="sm-case__body">
             <div>
               <div class="sm-tabs" role="tablist"><button class="sm-tab" role="tab" aria-selected="true" aria-controls="sm-case-decorating-0" id="sm-tab-decorating-0">Problem</button><button class="sm-tab" role="tab" aria-selected="false" aria-controls="sm-case-decorating-1" id="sm-tab-decorating-1">Goal</button><button class="sm-tab" role="tab" aria-selected="false" aria-controls="sm-case-decorating-2" id="sm-tab-decorating-2">What We Did?</button></div>
@@ -594,7 +615,7 @@ html,body{overflow-x:hidden}
           </div>
         </div>
         <div class="sm-case__slide" data-sm-slide aria-roledescription="slide" aria-label="Case study 3 of 3: Established Amazon Seller" hidden>
-          <div class="sm-case__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/case-seller.webp" alt="Two sellers packing orders and checking a tablet at a desk" width="480" height="478" loading="lazy"></div>
+          <div class="sm-case__img"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/case-seller.webp" alt="Two sellers packing orders and checking a tablet at a desk" width="480" height="478" loading="lazy"></div>
           <div class="sm-case__body">
             <div>
               <div class="sm-tabs" role="tablist"><button class="sm-tab" role="tab" aria-selected="true" aria-controls="sm-case-seller-0" id="sm-tab-seller-0">Problem</button></div>
@@ -611,26 +632,26 @@ html,body{overflow-x:hidden}
   <section class="sm-section sm-mint">
     <div class="sm-wrap">
       <div class="sm-mint__content">
-        <img class="sm-mint__logo" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/mintrion-logo.webp" alt="Mintrion by Sellers Mint" width="174" height="58">
+        <img class="sm-mint__logo" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/mintrion-logo.webp" alt="Mintrion by Sellers Mint" width="174" height="58">
         <h2>Sellers Mint Clients Get<br>Mintrion Access For <span>Free</span></h2>
         <p>Performance tracking, alerts, reports and CRM tools included.</p>
         <a class="sm-btn sm-btn--orange" href="#sm-audit">Enroll now</a>
       </div>
-      <img class="sm-mint__dash" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/mintrion-dashboard.webp" alt="Mintrion dashboard showing sales per day, conversion rate and Buy Box share" width="695" height="413" loading="lazy">
+      <img class="sm-mint__dash" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/mintrion-dashboard.webp" alt="Mintrion dashboard showing sales per day, conversion rate and Buy Box share" width="695" height="413" loading="lazy">
     </div>
   </section>
 
   <section class="sm-testi">
     <div class="sm-testi__inner">
       <div class="sm-testi__summary">
-        <div class="sm-testi__source"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/google.webp" alt="Google"><span>Google Reviews</span></div>
-        <img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/stars-summary.webp" alt="Rated 5 out of 5 stars">
+        <div class="sm-testi__source"><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/google.webp" alt="Google"><span>Google Reviews</span></div>
+        <img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/stars-summary.webp" alt="Rated 5 out of 5 stars">
       </div>
       <div class="sm-testi__divider" aria-hidden="true"></div>
       <div class="sm-testi__list">
-        <blockquote class="sm-quote"><p>Great service by the team at Sellers Mint, our sales have easily doubled on daily basis. Many thanks. Shop Aesthetics</p><footer><cite>Pro Den</cite><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/stars-card.webp" alt="5 stars"></footer></blockquote>
-        <blockquote class="sm-quote"><p>After wasting thousands on other agencies &amp; freelancers, these guys at Sellers Mint have come in…completely revamped the listings and redone the ads so much so that almost all the stock has already gone. Good communication too.</p><footer><cite>Stephen mallon</cite><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/stars-card.webp" alt="5 stars"></footer></blockquote>
-        <blockquote class="sm-quote"><p>"My monthly sales have increased by just over 280% since starting with these guys. They've also found me new suppliers bringing my $16 COGs on my main seller down to $8".</p><footer><cite>Mohmmad omid Safi</cite><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/stars-card.webp" alt="5 stars"></footer></blockquote>
+        <blockquote class="sm-quote"><p>Great service by the team at Sellers Mint, our sales have easily doubled on daily basis. Many thanks. Shop Aesthetics</p><footer><cite>Pro Den</cite><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/stars-card.webp" alt="5 stars"></footer></blockquote>
+        <blockquote class="sm-quote"><p>After wasting thousands on other agencies &amp; freelancers, these guys at Sellers Mint have come in…completely revamped the listings and redone the ads so much so that almost all the stock has already gone. Good communication too.</p><footer><cite>Stephen mallon</cite><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/stars-card.webp" alt="5 stars"></footer></blockquote>
+        <blockquote class="sm-quote"><p>"My monthly sales have increased by just over 280% since starting with these guys. They've also found me new suppliers bringing my $16 COGs on my main seller down to $8".</p><footer><cite>Mohmmad omid Safi</cite><img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/stars-card.webp" alt="5 stars"></footer></blockquote>
       </div>
     </div>
   </section>
@@ -643,17 +664,17 @@ html,body{overflow-x:hidden}
         <a class="sm-btn sm-btn--orange" href="#sm-book">Connect Now</a>
       </div>
       <div class="sm-faq__list" data-sm-faq>
-        <div class="sm-faq__item is-open"><button class="sm-faq__q" aria-expanded="true">How do I know you will produce results?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div>We only work with brands where we can guarantee a success. This involves us auditing your account before putting pen to paper, which means you're signing up based on data, not promises.</div></div></div>
+        <div class="sm-faq__item is-open"><button class="sm-faq__q" aria-expanded="true">How do I know you will produce results?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div>We only work with brands where we can guarantee a success. This involves us auditing your account before putting pen to paper, which means you're signing up based on data, not promises.</div></div></div>
         <div class="sm-faq__sep"></div>
-        <div class="sm-faq__item"><button class="sm-faq__q" aria-expanded="false">How will you protect my profitability?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div>We work based on what your goals are. Some clients want to quickly scale as big as possible with X revenue ambitions before Y date, whilst some want to scale slowly, prioritising profitability. You set the constraints and we'll do what we do best within them.</div></div></div>
+        <div class="sm-faq__item"><button class="sm-faq__q" aria-expanded="false">How will you protect my profitability?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div>We work based on what your goals are. Some clients want to quickly scale as big as possible with X revenue ambitions before Y date, whilst some want to scale slowly, prioritising profitability. You set the constraints and we'll do what we do best within them.</div></div></div>
         <div class="sm-faq__sep"></div>
-        <div class="sm-faq__item"><button class="sm-faq__q" aria-expanded="false">What do the Sellers Mint services include?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div><ul><li>A-Z Amazon growth services</li><li>Product sourcing using our supplier networks</li><li>Listing optimisations</li><li>Graphics &amp; A/B testing</li><li>PPC</li><li>Account/Inventory management</li><li>Mintrion Amazon Interface</li></ul>All services include all the above - no 'different packages' nonsense as we should be able to operate as the Amazon leg of your business, self-sufficiently.</div></div></div>
+        <div class="sm-faq__item"><button class="sm-faq__q" aria-expanded="false">What do the Sellers Mint services include?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div><ul><li>A-Z Amazon growth services</li><li>Product sourcing using our supplier networks</li><li>Listing optimisations</li><li>Graphics &amp; A/B testing</li><li>PPC</li><li>Account/Inventory management</li><li>Mintrion Amazon Interface</li></ul>All services include all the above - no 'different packages' nonsense as we should be able to operate as the Amazon leg of your business, self-sufficiently.</div></div></div>
         <div class="sm-faq__sep"></div>
-        <div class="sm-faq__item"><button class="sm-faq__q" aria-expanded="false">What does Mintrion do?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div>To put it simply, we want to replace the need for Seller Central's underdeveloped and clunky system that gives half the data, and hides the other half. Features:<ul><li>Live dashboard: sales, ads, stock and profit</li><li>Instant alerts: buy box, stock and listing issues</li><li>AI weekly review: wins, problems and next steps</li><li>One-click reports: any week, month or period</li><li>Verified data: matches Seller Central to the penny</li></ul><br>Note: Seller Central clients get this for free.</div></div></div>
+        <div class="sm-faq__item"><button class="sm-faq__q" aria-expanded="false">What does Mintrion do?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div>To put it simply, we want to replace the need for Seller Central's underdeveloped and clunky system that gives half the data, and hides the other half. Features:<ul><li>Live dashboard: sales, ads, stock and profit</li><li>Instant alerts: buy box, stock and listing issues</li><li>AI weekly review: wins, problems and next steps</li><li>One-click reports: any week, month or period</li><li>Verified data: matches Seller Central to the penny</li></ul><br>Note: Seller Central clients get this for free.</div></div></div>
         <div class="sm-faq__sep"></div>
-        <div class="sm-faq__item"><button class="sm-faq__q" aria-expanded="false">How will you make sure the level of service won't get diluted over time?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div>When we perform the initial audit, we highlight the requirements and assign a hand-picked team of specialists that work on different aspects of your account. This team stays with you for the full duration and will grow as you grow (to keep things affordable). Gone are the days of e.g 10 specialists handling 50 brands!</div></div></div>
+        <div class="sm-faq__item"><button class="sm-faq__q" aria-expanded="false">How will you make sure the level of service won't get diluted over time?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div>When we perform the initial audit, we highlight the requirements and assign a hand-picked team of specialists that work on different aspects of your account. This team stays with you for the full duration and will grow as you grow (to keep things affordable). Gone are the days of e.g 10 specialists handling 50 brands!</div></div></div>
         <div class="sm-faq__sep"></div>
-        <div class="sm-faq__item"><button class="sm-faq__q" aria-expanded="false">If you're so good at Amazon, why don't you sell products of your own?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div>We do 🙂</div></div></div>
+        <div class="sm-faq__item"><button class="sm-faq__q" aria-expanded="false">If you're so good at Amazon, why don't you sell products of your own?<img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/faq-arrow.webp" alt=""></button><div class="sm-faq__a"><div>We do 🙂</div></div></div>
         <div class="sm-faq__sep"></div>
       </div>
     </div>
@@ -666,9 +687,9 @@ html,body{overflow-x:hidden}
       <p class="sm-book__note">Sellers Mint is UK-based and works with brands in the US and Canada. Availability may appear unusual due to time zone differences;<br>book any time that suits you and we’ll confirm or adjust if needed.</p>
     </div>
     <div class="sm-book__visual">
-      <img class="sm-book__swoosh" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/booking-swoosh.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="sm-book__swoosh" src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/booking-swoosh.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="sm-book__cal" data-sm-calendar>
-        <img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/booking-calendar.webp" alt="Booking calendar preview: Sellers Mint Meeting, 45 minutes" loading="lazy">
+        <img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/booking-calendar.webp" alt="Booking calendar preview: Sellers Mint Meeting, 45 minutes" loading="lazy">
       </div>
     </div>
   </section>
@@ -676,7 +697,7 @@ html,body{overflow-x:hidden}
   <footer class="sm-foot">
     <div class="sm-foot__inner">
       <div class="sm-foot__brand">
-        <img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@410d51f/images/footer-logo.webp" alt="Sellers Mint" width="205" height="92">
+        <img src="https://cdn.jsdelivr.net/gh/Navjotsingh09/Sellermint@5d20592/images/footer-logo.webp" alt="Sellers Mint" width="205" height="92">
         <strong>A Solastra Ltd Brand</strong>
         <small>14627939</small>
         <p>Unlock the true potential of your business with Us—your partner in growth and scalability. Designed to adapt to your evolving needs.</p>
@@ -706,7 +727,9 @@ html,body{overflow-x:hidden}
     // Automation > Workflows > new workflow > trigger "Inbound Webhook" > copy the URL here
     webhookUrl: "",
     // Calendars > your calendar > Share > copy the booking link ID (the part after /widget/booking/)
-    calendarId: ""
+    calendarId: "",
+    // Link for "Privacy Policy" in the consent line (leave empty to show it as plain text)
+    privacyUrl: ""
   };
   /* ======================================================= */
 
@@ -764,41 +787,58 @@ html,body{overflow-x:hidden}
     var s = document.createElement('script'); s.src = 'https://link.msgsndr.com/js/form_embed.js'; s.async = true; document.body.appendChild(s);
   }
 
-  // two-step audit form
+  // audit form: branching flow
+  //   Yes (already sells): owner -> revenue -> contact   (3 steps)
+  //   No  (not yet):       owner -> launch -> revenue -> contact (4 steps)
   var form = root.querySelector('#sm-audit-form'); if(!form) return;
-  var step = 1, err = form.querySelector('[data-sm-error]'), submit = form.querySelector('[data-sm-submit]');
-  var bars = form.querySelectorAll('.sm-form__progress span');
-  var copy = {
-    1:{label:'Step 1 of 2', title:'What is your monthly Amazon revenue?', sub:'Help us prepare the right audit for your account', btn:'Next'},
-    2:{label:'Step 2 of 2', title:'Where should we send your audit?', sub:'A strategist will be in touch within 24 hours', btn:'Submit'}
+  var err = form.querySelector('[data-sm-error]'), submit = form.querySelector('[data-sm-submit]');
+  var barsEl = form.querySelector('[data-sm-bars]');
+  var priv = form.querySelector('[data-sm-privacy]');
+  if(priv){ if(SM_CONFIG.privacyUrl) priv.href = SM_CONFIG.privacyUrl; else priv.replaceWith(document.createTextNode('Privacy Policy')); }
+  var COPY = {
+    owner:  ['Are you already an ecommerce brand owner?', 'Help us prepare the right audit for your account'],
+    launch: ['Are you looking to launch an ecommerce brand?', 'Let us know if starting a brand is on your radar.'],
+    revenue:['What is your average monthly revenue?', "This is just to understand where you are today, it won't affect how we treat your enquiry."],
+    contact:["Let's arrange a further discussion", 'Share your details and a member of the team will reach out to talk through the best next step for you.']
   };
-  function show(n){
-    step = n; err.textContent = '';
-    form.querySelectorAll('[data-sm-step]').forEach(function(f){ f.classList.toggle('is-active', +f.dataset.smStep === n); });
-    bars[1].classList.toggle('is-on', n === 2);
-    form.classList.toggle('is-step2', n === 2);
-    form.querySelector('[data-sm-steplabel]').textContent = copy[n].label;
-    form.querySelector('[data-sm-title]').textContent = copy[n].title;
-    form.querySelector('[data-sm-sub]').textContent = copy[n].sub;
-    submit.textContent = copy[n].btn;
-    if(n === 2){ var f = form.querySelector('[name=first_name]'); f && f.focus({preventScroll:true}); }
+  var MSG = {owner:'Please choose Yes or No to continue.', launch:'Please choose an option to continue.', revenue:'Please choose your monthly revenue to continue.'};
+  function val(n){ var c = form.querySelector('input[name="'+n+'"]:checked'); return c ? c.value : ''; }
+  function flow(){ return val('brand_owner') === 'No' ? ['owner','launch','revenue','contact'] : ['owner','revenue','contact']; }
+  var idx = 0;
+  function render(){
+    var f = flow(), key = f[idx];
+    err.textContent = '';
+    form.querySelectorAll('[data-sm-step]').forEach(function(el){ el.classList.toggle('is-active', el.dataset.smStep === key); });
+    barsEl.innerHTML = f.map(function(_, i){ return '<span' + (i === idx ? ' class="is-on"' : '') + '></span>'; }).join('');
+    form.querySelector('[data-sm-steplabel]').textContent = 'Step ' + (idx + 1) + ' of ' + f.length;
+    form.querySelector('[data-sm-title]').textContent = COPY[key][0];
+    form.querySelector('[data-sm-sub]').textContent = COPY[key][1];
+    form.classList.toggle('has-back', idx > 0);
+    submit.textContent = key === 'contact' ? 'Submit' : 'Next';
+    if(key === 'contact'){ var n = form.querySelector('[name=full_name]'); n && n.focus({preventScroll:true}); }
   }
-  form.querySelectorAll('input[name=monthly_revenue]').forEach(function(r){
-    r.addEventListener('change', function(){ setTimeout(function(){ show(2); }, 250); });
-  });
-  form.querySelector('[data-sm-back]').addEventListener('click', function(){ show(1); });
+  // step 1 count updates as soon as Yes/No is picked
+  form.querySelectorAll('input[name=brand_owner]').forEach(function(r){ r.addEventListener('change', render); });
+  form.querySelector('[data-sm-back]').addEventListener('click', function(){ if(idx > 0){ idx--; render(); } });
+  form.querySelectorAll('.sm-field input').forEach(function(i){ i.addEventListener('input', function(){ i.parentElement.classList.remove('is-bad'); }); });
+  function bad(name, msg){ var i = form.querySelector('[name='+name+']'); i.parentElement.classList.add('is-bad'); i.focus(); err.textContent = msg; return false; }
   form.addEventListener('submit', function(e){
     e.preventDefault();
-    if(step === 1){
-      if(!form.querySelector('input[name=monthly_revenue]:checked')){ err.textContent = 'Please choose your monthly revenue to continue.'; return; }
-      return show(2);
+    var f = flow(), key = f[idx], radio = {owner:'brand_owner', launch:'planning_launch', revenue:'monthly_revenue'}[key];
+    if(radio){
+      if(!val(radio)){ err.textContent = MSG[key]; return; }
+      idx++; return render();
     }
     var d = {}; new FormData(form).forEach(function(v,k){ d[k] = String(v).trim(); });
     if(d.company_fax) return; // bot trap
-    if(!d.first_name || !d.last_name){ err.textContent = 'Please add your name.'; return; }
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){ err.textContent = 'Please enter a valid email address.'; return; }
-    if(d.phone.replace(/\D/g,'').length < 7){ err.textContent = 'Please enter a valid phone number.'; return; }
     delete d.company_fax;
+    if(!d.full_name) return bad('full_name', 'Please add your full name.');
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) return bad('email', 'Please enter a valid email address.');
+    if(d.phone && d.phone.replace(/\D/g,'').length < 7) return bad('phone', 'Please check your phone number.');
+    if(!d.consent){ err.textContent = 'Please tick the box so we can contact you about your enquiry.'; return; }
+    if(d.brand_owner === 'Yes') delete d.planning_launch;
+    var parts = d.full_name.split(/\s+/); d.first_name = parts.shift(); d.last_name = parts.join(' ');
+    d.lead_type = d.brand_owner === 'Yes' ? 'Existing seller' : (d.planning_launch === 'Yes' ? 'Planning to launch' : 'Just browsing');
     d.source = 'Sellers Mint landing page – audit form';
     d.page_url = location.href;
     submit.disabled = true; submit.textContent = 'Sending…';
@@ -808,5 +848,6 @@ html,body{overflow-x:hidden}
       .then(function(r){ if(!r.ok) throw new Error(r.status); done(); })
       .catch(function(){ submit.disabled = false; submit.textContent = 'Submit'; err.textContent = 'Something went wrong sending the form. Please try again, or email harjap@sellersmint.com.'; });
   });
+  render();
 })();
 </script>
