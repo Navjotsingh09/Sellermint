@@ -796,11 +796,21 @@ html,body{overflow-x:hidden}
 
   // booking: swap the preview image for the live Calendly scheduler
   var cal = root.querySelector('[data-sm-calendar]');
-  if(cal && SM_CONFIG.calendlyUrl){
-    var u = SM_CONFIG.calendlyUrl + (SM_CONFIG.calendlyUrl.indexOf('?') > -1 ? '&' : '?') + 'embed_domain=' + encodeURIComponent(location.hostname) + '&embed_type=Inline';
-    cal.classList.add('is-live');
-    cal.innerHTML = '<iframe src="' + u + '" title="Book an audit call with Sellers Mint" loading="lazy" allow="payment"></iframe>';
+  // builds the Calendly URL; prefill = {name, email} from the audit form, if they filled it in
+  function calendlySrc(prefill){
+    var q = ['embed_domain=' + encodeURIComponent(location.hostname), 'embed_type=Inline',
+             'utm_source=' + encodeURIComponent('sellersmint-lp'), 'utm_medium=' + encodeURIComponent('landing-page')];
+    if(prefill && prefill.name) q.push('name=' + encodeURIComponent(prefill.name));
+    if(prefill && prefill.email) q.push('email=' + encodeURIComponent(prefill.email));
+    return SM_CONFIG.calendlyUrl + (SM_CONFIG.calendlyUrl.indexOf('?') > -1 ? '&' : '?') + q.join('&');
   }
+  function loadCalendly(prefill){
+    if(!cal || !SM_CONFIG.calendlyUrl) return;
+    cal.classList.add('is-live');
+    cal.innerHTML = '<iframe src="' + calendlySrc(prefill) + '" title="Book an audit call with Sellers Mint" loading="lazy" allow="payment"></iframe>';
+  }
+  loadCalendly();
+  window.smPrefillCalendly = loadCalendly;
 
   // audit form: branching flow
   //   Yes (already sells): owner -> revenue -> contact   (3 steps)
@@ -857,7 +867,7 @@ html,body{overflow-x:hidden}
     d.source = 'Sellers Mint landing page – audit form';
     d.page_url = location.href;
     submit.disabled = true; submit.textContent = 'Sending…';
-    var done = function(){ form.classList.add('is-done'); submit.disabled = false; };
+    var done = function(){ form.classList.add('is-done'); submit.disabled = false; if(window.smPrefillCalendly) window.smPrefillCalendly({name: d.full_name, email: d.email}); };
     if(!SM_CONFIG.webhookUrl){ console.warn('[Sellers Mint] webhookUrl not set – form data not sent', d); return done(); }
     // form-encoded + no-cors = a "simple" request the browser sends straight to GHL without a CORS preflight
     fetch(SM_CONFIG.webhookUrl, {method:'POST', mode:'no-cors', headers:{'Content-Type':'application/x-www-form-urlencoded'}, body:new URLSearchParams(d).toString()})
